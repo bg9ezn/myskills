@@ -1,0 +1,201 @@
+{
+  "version": "1.0",
+  "repository": {
+    "name": "MyClaude Skills Repository",
+    "description": "A collection of Claude AI skills for enhanced productivity and development workflows",
+    "maintainer": "stellarlinkco",
+    "homepage": "https://github.com/stellarlinkco/myclaude",
+    "skills_path": "skills"
+  },
+  "discovery": {
+    "enabled": true,
+    "auto_index": true,
+    "scan_patterns": [
+      "*/SKILL.md"
+    ],
+    "exclude_patterns": [
+      "*/.*",
+      "*/node_modules/*",
+      "*/__pycache__/*",
+      "*/.git/*"
+    ]
+  },
+  "skill_validation": {
+    "required_fields": [
+      "name",
+      "description"
+    ],
+    "recommended_fields": [
+      "compatibility"
+    ],
+    "max_skill_name_length": 50,
+    "max_description_length": 200,
+    "forbidden_names": [
+      "core",
+      "system",
+      "internal",
+      "test",
+      "temp",
+      "demo"
+    ]
+  },
+  "categorization": {
+    "default_category": "general",
+    "categories": {
+      "development": {
+        "name": "Development",
+        "description": "Skills for software development, coding, and technical workflows"
+      },
+      "planning": {
+        "name": "Planning & Design", 
+        "description": "Skills for project planning, brainstorming, and design workflows"
+      },
+      "productivity": {
+        "name": "Productivity",
+        "description": "Skills for enhancing productivity and workflow automation"
+      },
+      "general": {
+        "name": "General",
+        "description": "General purpose skills and utilities"
+      }
+    },
+    "skill_mapping": {
+      "writing-plans": "planning",
+      "brainstorming": "planning",
+      "skill-creator": "development"
+    }
+  },
+  "indexing": {
+    "enabled": true,
+    "update_frequency": "auto",
+    "include_metadata": true,
+    "metadata_fields": [
+      "name",
+      "description", 
+      "compatibility",
+      "category",
+      "file_count",
+      "last_modified"
+    ]
+  },
+  "search": {
+    "enabled": true,
+    "search_fields": [
+      "name",
+      "description",
+      "keywords",
+      "category"
+    ],
+    "fuzzy_search": true,
+    "max_results": 20,
+    "highlight_matches": true
+  },
+  "dependencies": {
+    "resolve_missing": true,
+    "warn_on_missing": true,
+    "external_dependencies": {
+      "python": {
+        "optional": true,
+        "description": "Python runtime for skill scripts"
+      },
+      "node": {
+        "optional": true,
+        "description": "Node.js runtime for skill scripts"
+      },
+      "browser": {
+        "optional": true,
+        "description": "Web browser for visual skills"
+      }
+    }
+  },
+  "security": {
+    "code_scanning": true,
+    "malware_detection": true,
+    "privacy_check": true,
+    "allowed_file_types": [
+      ".md",
+      ".py",
+      ".js",
+      ".json",
+      ".txt",
+      ".html",
+      ".css",
+      ".yaml",
+      ".yml"
+    ],
+    "blocked_patterns": [
+      "eval\\(",
+      "exec\\(",
+      "system\\(",
+      "subprocess\\.",
+      "os\\.system",
+      "rm -rf",
+      "format.*\\w+"
+    ]
+  },
+  "quality": {
+    "auto_validation": true,
+    "check_structure": true,
+    "check_documentation": true,
+    "min_documentation_length": 100,
+    "require_examples": false,
+    "lint_rules": {
+      "no_empty_description": true,
+      "no_very_long_skill_name": true,
+      "no_special_chars_in_name": true,
+      "require_frontmatter": true
+    }
+  },
+  "publishing": {
+    "auto_increment_version": false,
+    "changelog_required": false,
+    "semantic_versioning": true,
+    "default_version": "1.0.0"
+  },
+  "api": {
+    "enabled": true,
+    "version": "v1",
+    "endpoints": {
+      "list": "/api/v1/skills",
+      "search": "/api/v1/skills/search",
+      "get": "/api/v1/skills/{name}",
+      "validate": "/api/v1/skills/validate"
+    }
+  },
+  "integration": {
+    "claude_switch": {
+      "enabled": true,
+      "auto_sync": true,
+      "sync_interval": 300,
+      "webhook_url": null
+    },
+    "other_platforms": {
+      "enabled": false
+    }
+  },
+  "maintenance": {
+    "auto_cleanup": true,
+    "cleanup_patterns": [
+      "*.tmp",
+      "*.log",
+      ".DS_Store",
+      "Thumbs.db"
+    ],
+    "backup_enabled": true,
+    "backup_frequency": "weekly",
+    "max_backups": 5
+  },
+  "logging": {
+    "level": "info",
+    "file": "skill-repository.log",
+    "max_size": "10MB",
+    "max_files": 3,
+    "format": "json"
+  },
+  "performance": {
+    "cache_enabled": true,
+    "cache_ttl": 3600,
+    "max_concurrent_requests": 10,
+    "timeout": 30
+  }
+}
